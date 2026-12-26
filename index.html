@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c69">
+  <meta name="description" content="Mani nel Mondo: piccoli video e storie di lavoro da tutti i mestieri e tutti i Paesi.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mani nel Mondo</title>
+</head>
+<body>
+  <header class="topbar">
+    <button id="back-button" class="back-button" type="button" aria-label="Torna alla schermata precedente" disabled>← Indietro</button>
+    <div class="topbar-title">
+      <p class="eyebrow">Tutti i mestieri · Tutti i Paesi</p>
+      <h1>Mani nel Mondo</h1>
+    </div>
+    <span class="badge">Demo locale</span>
+  </header>
+
+  <main>
+    <section id="view-feed" class="view active" aria-labelledby="feed-title">
+      <div class="hero">
+        <h2 id="feed-title">Momenti dal lavoro</h2>
+        <p>Piccoli video, emozioni e giornate vere. I profili di esempio sono simulati; i tuoi contenuti restano solo su questo dispositivo finché non esisterà un backend.</p>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="stories-head">
+        <h3>Storie</h3>
+        <span class="muted">Foto e video brevi: spariscono dopo 24 ore</span>
+      </div>
+      <div id="stories-strip" class="stories" aria-label="Storie delle ultime 24 ore"></div>
+      <label class="search">Cerca nel feed
+        <input id="feed-search" type="search" placeholder="Mestiere, Paese, città o emozione">
+      </label>
+      <div id="feed" class="feed"><p class="muted" id="feed-loading">Caricamento di Mani nel Mondo…</p></div>
+    </section>
+
+    <section id="view-people" class="view" aria-labelledby="people-title">
+      <h2 id="people-title">Persone e cataloghi</h2>
+      <p class="muted">Cerca tra profili di esempio, mestieri e Paesi. Se il tuo lavoro non c’è, potrai scriverlo in “Altro mestiere”.</p>
+      <label class="search">Cerca persone, mestieri o Paesi
+        <input id="people-search" type="search" placeholder="Esempio: benzinaio, Italia, marinaio">
+      </label>
+      <div class="segmented" role="tablist" aria-label="Cataloghi">
+        <button data-catalog="people" class="selected">Persone</button>
+        <button data-catalog="occupations">Mestieri</button>
+        <button data-catalog="countries">Paesi</button>
+      </div>
+      <div id="catalog" class="catalog"></div>
+    </section>
+
+    <section id="view-live" class="view" aria-labelledby="live-title">
+      <h2 id="live-title">Dirette</h2>
+      <p class="muted">Vai in diretta per i tuoi colleghi: chi ti segue riceve la notifica «collega in diretta». In questa versione lo streaming è <strong>simulato in locale</strong>: nessun video viene trasmesso; chat e commenti della diretta funzionano sull’archivio del dispositivo. Il video vero arriverà con il provider streaming.</p>
+      <form id="live-form" class="card form">
+        <label>Titolo della diretta <input name="title" maxlength="90" required placeholder="Esempio: Corso rapido di saldatura"></label>
+        <p id="live-error" class="error" role="alert"></p>
+        <button class="primary" type="submit">🔴 Vai in diretta</button>
+      </form>
+      <div id="live-panel"></div>
+    </section>
+
+    <section id="view-login" class="view" aria-labelledby="login-title">
+      <h2 id="login-title">Accedi</h2>
+      <p class="muted">Account locale su questo dispositivo: è la fondamenta della versione definitiva. L’account vero e sincronizzato arriverà con il backend cloud.</p>
+      <form id="login-form" class="card form">
+        <label>Email <input name="email" type="email" autocomplete="email" required placeholder="nome@esempio.it"></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="login-error" class="error" role="alert"></p>
+        <button class="primary" type="submit">Accedi</button>
+        <button class="secondary" type="button" id="go-register">Non hai un account? Registrati</button>
+      </form>
+    </section>
+
+    <section id="view-register" class="view" aria-labelledby="register-title">
+      <h2 id="register-title">Crea il tuo account</h2>
+      <p class="muted">La password non viene mai salvata in chiaro: sul dispositivo resta solo un’impronta protetta (hash con sale). La sicurezza completa arriverà con il backend cloud.</p>
+      <form id="register-form" class="card form">
+        <label>Nome e cognome <input name="name" autocomplete="name" maxlength="60" required placeholder="Esempio: Ivan Salemi"></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required placeholder="nome@esempio.it"></label>
+        <label>Mestiere <input name="occupation" list="occupation-list" maxlength="80" required placeholder="Scegli o scrivi il tuo mestiere"></label>
+        <label>Paese <input name="country" list="country-list" required placeholder="Scegli il tuo Paese"></label>
+        <label>Password <input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Almeno 8 caratteri"></label>
+        <label>Ripeti password <input name="passwordConfirm" type="password" autocomplete="new-password" required></label>
+        <p id="register-error" class="error" role="alert"></p>
+        <button class="primary" type="submit">Crea account</button>
+        <button class="secondary" type="button" id="go-login">Hai già un account? Accedi</button>
+      </form>
+    </section>
+
+    <section id="view-create" class="view" aria-labelledby="create-title">
+      <h2 id="create-title">Pubblica un momento</h2>
+      <form id="story-form" class="card form">
+        <h3>Crea una storia</h3>
+        <p class="muted">Foto o video breve (massimo 60 secondi): resta visibile 24 ore, poi sparisce. Per ora resta su questo dispositivo.</p>
+        <label>Foto o video breve <input id="story-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/*"></label>
+        <img id="story-preview-img" alt="Anteprima foto della storia" hidden>
+        <video id="story-preview-video" controls playsinline hidden></video>
+        <label>Testo della storia <input name="caption" maxlength="200" placeholder="Esempio: Si comincia il turno!"></label>
+        <p id="story-error" class="error" role="alert"></p>
+        <button class="primary" type="submit">Pubblica storia (24 ore)</button>
+      </form>
+      <p class="muted">In questa base il momento viene salvato localmente. Il video scelto viene solo mostrato in anteprima e non viene caricato online.</p>
+      <form id="moment-form" class="card form">
+        <label>Il tuo nome o soprannome <input name="name" autocomplete="nickname" maxlength="60" placeholder="Esempio: Ivan"></label>
+        <label>Mestiere
+          <input name="occupation" list="occupation-list" required maxlength="80" placeholder="Scegli o scrivi qualsiasi mestiere">
+          <datalist id="occupation-list"></datalist>
+        </label>
+        <label>Altro mestiere, scritto da te
+          <input name="otherOccupation" maxlength="80" placeholder="Se non trovi il tuo lavoro, scrivilo qui">
+        </label>
+        <label>Paese
+          <input name="country" list="country-list" required placeholder="Cerca tra 249 Paesi e territori">
+          <datalist id="country-list"></datalist>
+        </label>
+        <div class="grid2">
+          <label>Città o zona <input name="city" maxlength="80" placeholder="Non inserire l’indirizzo di casa"></label>
+          <label>Scena
+            <select name="scene">
+              <option>Ufficio</option><option>Magazzino</option><option>Officina</option><option>Fabbrica</option>
+              <option>Cucina</option><option>Nave</option><option>Strada</option><option>Taxi</option>
+              <option>Campagna</option><option>Ospedale</option><option>Distributore</option><option>Divisa</option>
+              <option>Laboratorio</option><option>Negozio</option><option>Scuola</option><option>Altro luogo di lavoro</option>
+            </select>
+          </label>
+        </div>
+        <label>Emozione
+          <select name="emotion">
+            <option>Orgoglio</option><option>Gioia</option><option>Calma</option><option>Fatica</option>
+            <option>Squadra</option><option>Coraggio</option><option>Cura</option><option>Libertà</option><option>Radici</option>
+          </select>
+        </label>
+        <label>Titolo <input name="title" maxlength="90" required placeholder="Esempio: Ultimo pallet sistemato"></label>
+        <label>Racconto breve <textarea name="story" maxlength="500" rows="4" placeholder="Cosa è successo oggi al lavoro?"></textarea></label>
+        <label>Video dal telefono, solo anteprima locale
+          <input id="video-input" type="file" accept="video/*">
+        </label>
+        <video id="video-preview" controls playsinline hidden></video>
+        <fieldset>
+          <legend>Regole di sicurezza</legend>
+          <ul id="safety-rules"></ul>
+          <label class="check"><input type="checkbox" name="rulesAccepted" required> Confermo di rispettare queste regole.</label>
+        </fieldset>
+        <p id="form-error" class="error" role="alert"></p>
+        <button class="primary" type="submit">Salva momento locale</button>
+      </form>
+    </section>
+
+    <section id="view-profile" class="view" aria-labelledby="profile-title">
+      <h2 id="profile-title">Io e sicurezza</h2>
+      <div class="card" id="account-card">
+        <h3>Il tuo account</h3>
+        <div id="account-area"></div>
+      </div>
+
+      <div class="card" id="notifications-card">
+        <h3>Notifiche <span id="notification-badge" class="badge" hidden></span></h3>
+        <div id="notifications-list"></div>
+      </div>
+
+      <form id="profile-form" class="card form">
+        <label>Nome visualizzato <input name="name" maxlength="60" placeholder="Il nome che vuoi mostrare"></label>
+        <label>Mestiere o Altro mestiere <input name="occupation" list="occupation-list" maxlength="80" placeholder="Qualsiasi mestiere del mondo"></label>
+        <label>Paese <input name="country" list="country-list" placeholder="Italia"></label>
+        <label>Presentazione <textarea name="bio" rows="3" maxlength="280" placeholder="Racconta in breve il tuo lavoro"></textarea></label>
+        <button class="primary" type="submit">Salva scheda locale</button>
+      </form>
+
+      <div class="card">
+        <h3>Moderazione e protezione</h3>
+        <p>Ogni momento avrà segnalazione e blocco utente. In questa demo le segnalazioni restano locali; prima del lancio serviranno backend, revisione umana, tempi di risposta e registro delle decisioni.</p>
+        <p><strong>Segnalazioni locali:</strong> <span id="report-count">0</span> · <strong>Profili bloccati:</strong> <span id="blocked-count">0</span></p>
+        <button id="unblock-all" class="secondary" type="button">Sblocca tutti i profili demo</button>
+      </div>
+
+      <div class="card danger">
+        <h3>Dati e account</h3>
+        <p>L’account è locale su questo dispositivo (fondamenta della versione definitiva): puoi cancellare tutti i dati locali, account compreso. Con il backend cloud ci saranno cancellazione account in app e pagina web dedicata.</p>
+        <button id="delete-local" class="danger-button" type="button">Cancella i miei dati locali</button>
+      </div>
+
+      <nav class="links" aria-label="Documenti">
+        <a href="privacy.html">Privacy, bozza</a>
+        <a href="termini.html">Termini e regole community, bozza</a>
+      </nav>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Sezioni principali">
+    <button data-view="feed" class="selected">Momenti</button>
+    <button data-view="live">Dirette</button>
+    <button data-view="people">Persone</button>
+    <button data-view="create">Pubblica</button>
+    <button data-view="profile">Io</button>
+  </nav>
+
+  <dialog id="report-dialog">
+    <form method="dialog" id="report-form" class="form">
+      <h3>Segnala contenuto</h3>
+      <label>Motivo
+        <select id="report-reason">
+          <option>Dati personali o aziendali</option>
+          <option>Persona ripresa senza consenso</option>
+          <option>Contenuto pericoloso</option>
+          <option>Offese o discriminazione</option>
+          <option>Spam o truffa</option>
+          <option>Altro</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button id="report-cancel" type="button" class="secondary">← Indietro</button>
+        <button id="report-submit" value="default" class="primary">Invia segnalazione locale</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script defer src="app.bundle.js"></script>
+</body>
+</html>
